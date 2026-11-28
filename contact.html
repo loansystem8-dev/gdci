@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact - GDCI Research Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo"><a href="/"><img src="images/logo.jpg" alt="GDCI" class="logo-mark-img"><div class="logo-text"><strong>GDCI</strong></div></a></div>
+    <button class="menu-toggle" aria-label="Menu Toggle"><i class="fas fa-bars"></i></button>
+    <nav class="nav"><ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/partners">About us</a></li>
+      <li><a href="/c2501da7f8df80cbec6c1677082ed94e18da2b99dcdba580b5dac7aedb0a0e1b">Publications</a></li>
+      <li><a href="/careers">Opportunities</a></li>
+    </ul></nav>
+  </div>
+  <div class="header-tagline">Advancing Geospatial Data and Computational Intelligence for Science and Society</div>
+</header>
+<main id="content">
+  <section class="section">
+    <div class="container">
+      <div class="section-title"><h2>Contact</h2><p>Get in touch with the lab.</p></div>
+      <div class="about-grid">
+        <div class="about-card">
+          <h3><i class="fas fa-map-marker-alt"></i> Location</h3>
+          <p>Makerere University, Kampala, Uganda.</p>
+        </div>
+        <div class="about-card">
+          <h3><i class="fas fa-user-tie"></i> Director</h3>
+          <p>Prof. Tonny Oyana</p>
+          <p>+256 756 121329</p>
+        </div>
+        <div class="about-card">
+          <h3><i class="fas fa-user-tie"></i> Assistant Director</h3>
+          <p>Dr. Odongo Steven Eyobu</p>
+          <p>+256 775 199511</p>
+        </div>
+      </div>
+      <div class="mv-card" style="max-width:700px;margin:30px auto 0;text-align:left;">
+        <h4 style="text-align:center;">Send a message</h4>
+        <form id="contactForm" style="display:flex;flex-direction:column;gap:12px;margin-top:12px;">
+          <input type="text" name="name" placeholder="Your name" style="padding:12px;border:1px solid #ddd;border-radius:8px">
+          <input type="email" name="email" placeholder="Your email" required style="padding:12px;border:1px solid #ddd;border-radius:8px">
+          <textarea name="message" placeholder="Message" rows="5" style="padding:12px;border:1px solid #ddd;border-radius:8px"></textarea>
+          <button type="submit" class="header-cta" style="border:none;cursor:pointer;width:fit-content;">Send</button>
+          <p id="contactMsg" style="margin-top:8px"></p>
+        </form>
+        <script>
+        (function(){
+          var f=document.getElementById('contactForm');
+          if(!f) return;
+          f.addEventListener('submit',function(e){
+            e.preventDefault();
+            var fd=new FormData(f);
+            fetch('/api/contact',{method:'POST',body:fd}).then(r=>r.json()).then(d=>{
+              document.getElementById('contactMsg').textContent=d.message||d.error||'';
+              if(d.status==='ok') f.reset();
+            }).catch(()=>{document.getElementById('contactMsg').textContent='Submission failed';});
+          });
+        })();
+        </script>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><div class="container"><div class="footer-grid"><div><div class="footer-brand">GDCI</div><p>Geospatial Data and Computational Intelligence Research Lab, Makerere University, College of Computing and Information Sciences, Kampala, Uganda.</p><div class="footer-socials"><a href="#" aria-label="X"><i class="fab fa-x-twitter"></i></a><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a><a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a></div></div><div><h4>Quick Links</h4><ul><li><a href="/">Home</a></li><li><a href="#about">About Us</a></li><li><a href="#research">Research</a></li><li><a href="#partners">Team</a></li><li><a href="#contact">Contact Us</a></li></ul></div><div><h4>Resources</h4><ul><li><a href="#research">Research Themes</a></li><li><a href="/c2501da7f8df80cbec6c1677082ed94e18da2b99dcdba580b5dac7aedb0a0e1b">Publications</a></li><li><a href="#partners">Partners</a></li><li><a href="/careers">Opportunities</a></li>
+          <li><a href="https://scholar.google.com/citations?hl=en&user=foZRdfMAAAAJ" target="_blank" rel="noopener">Google Scholar</a></li></ul></div><div><h4>Contact Info</h4><ul><li><i class="fas fa-map-marker-alt"></i> Makerere University, Kampala</li><li><i class="fas fa-phone"></i> Prof. Tonny Oyana: +256 756 121329</li><li><i class="fas fa-phone"></i> Dr. Odongo Steven Eyobu: +256 775 199511</li></ul><div class="funding">GDCI participates in EU Horizon Europe research and innovation projects (EUR 500,000).</div></div></div><div class="footer-bottom">&copy; 2026 GDCI | Makerere University Kampala</div></div></footer>
+<script src="js/main.js"></script>
+</body>
+</html>
+PY

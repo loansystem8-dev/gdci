@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Insights - GDCI Research Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="header-inner"><div class="logo"><a href="/"><img src="images/logo.jpg" alt="GDCI" class="logo-mark-img"><div class="logo-text"><strong>GDCI</strong></div></a></div><button class="menu-toggle" aria-label="Menu Toggle"><i class="fas fa-bars"></i></button><nav class="nav"><ul><li><a href="/">Home</a></li><li><a href="/partners">About us</a></li><li><a href="/c2501da7f8df80cbec6c1677082ed94e18da2b99dcdba580b5dac7aedb0a0e1b">Publications</a></li><li><a href="/careers">Opportunities</a></li></ul></nav></div><div class="header-tagline">Advancing Geospatial Data and Computational Intelligence for Science and Society</div></header>
+<main id="content">
+  <section class="section"><div class="container">
+    <div class="section-title"><h2>Project Insights</h2><p>In-depth details of our research projects.</p></div>
+
+    <div id="mt" class="mv-card" style="margin-bottom:24px;">
+      <h3>English to Luganda machine translation for maternal health</h3>
+      <p><strong>Duration:</strong> 2024-2025</p>
+      <p><strong>Status:</strong> On-going</p>
+      <p><strong>Keywords:</strong> Machine Translation, Maternal Health, NLP, Luganda</p>
+      <p>We are developing a two-stage system combining general-domain fine-tuning with LoRA domain adaptation on a clinically validated maternal Q&amp;A dataset. The system enables Luganda-speaking mothers in rural and semi-urban Uganda to access the lab's maternal health chatbot.</p>
+      <p><strong>Outputs:</strong> Fine-tuned model on Hugging Face, public prototype, documented codebase.</p>
+    </div>
+
+    <div id="air" class="mv-card" style="margin-bottom:24px;">
+      <h3>Indoor air quality monitoring system (COdetect)</h3>
+      <p><strong>Duration:</strong> 2024-2025</p>
+      <p><strong>Status:</strong> On-going</p>
+      <p><strong>Keywords:</strong> Indoor Air Quality, CO Detection, Sensors, IoT</p>
+      <p>COdetect is a prototype for indoor carbon monoxide emission level detection and analysis for remote low-resource rural households using sensors.</p>
+      <p><strong>Outputs:</strong> COdetect prototype, sensor deployment workflows.</p>
+    </div>
+
+    <div id="geo" class="mv-card" style="margin-bottom:24px;">
+      <h3>Geospatial mapping for disaster preparedness</h3>
+      <p><strong>Duration:</strong> 2024-2025</p>
+      <p><strong>Status:</strong> On-going</p>
+      <p><strong>Keywords:</strong> Geospatial, Disaster Preparedness, Mapping</p>
+      <p>Spatial analysis and mapping to support disaster preparedness and response planning.</p>
+    </div>
+
+    <div id="cancer" class="mv-card" style="margin-bottom:24px;">
+      <h3>Breast cancer research</h3>
+      <p><strong>Duration:</strong> 2024-2025</p>
+      <p><strong>Status:</strong> On-going</p>
+      <p><strong>Keywords:</strong> Breast Cancer, Tumor Identification, Medical Imaging</p>
+      <p>Tumor identification and cancer recognition with kinetic analysis.</p>
+    </div>
+
+    <div id="covid" class="mv-card" style="margin-bottom:24px;">
+      <h3>COVID-19 research</h3>
+      <p><strong>Duration:</strong> 2024-2025</p>
+      <p><strong>Status:</strong> On-going</p>
+      <p><strong>Keywords:</strong> COVID-19, Diagnostics, Surveillance, Machine Learning</p>
+      <p>Image based machine Learning Approach for COVID-19 diagnostics and surveillance.</p>
+    </div>
+  </div></section>
+</main>
+<footer class="site-footer"><div class="container"><div class="footer-grid"><div><div class="footer-brand">GDCI</div><p>Geospatial Data and Computational Intelligence Research Lab, Makerere University, College of Computing and Information Sciences, Kampala, Uganda.</p><div class="footer-socials"><a href="#" aria-label="X"><i class="fab fa-x-twitter"></i></a><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a><a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a></div></div><div><h4>Quick Links</h4><ul><li><a href="/">Home</a></li><li><a href="#about">About Us</a></li><li><a href="#research">Research</a></li><li><a href="#partners">Team</a></li><li><a href="#contact">Contact Us</a></li></ul></div><div><h4>Resources</h4><ul><li><a href="#research">Research Themes</a></li><li><a href="/c2501da7f8df80cbec6c1677082ed94e18da2b99dcdba580b5dac7aedb0a0e1b">Publications</a></li><li><a href="#partners">Partners</a></li><li><a href="/careers">Opportunities</a></li>
+          <li><a href="https://scholar.google.com/citations?hl=en&user=foZRdfMAAAAJ" target="_blank" rel="noopener">Google Scholar</a></li></ul></div><div><h4>Contact Info</h4><ul><li><i class="fas fa-map-marker-alt"></i> Makerere University, Kampala</li><li><i class="fas fa-phone"></i> Prof. Tonny Oyana: +256 756 121329</li><li><i class="fas fa-phone"></i> Dr. Odongo Steven Eyobu: +256 775 199511</li></ul><div class="funding">GDCI participates in EU Horizon Europe research and innovation projects (EUR 500,000).</div></div></div><div class="footer-bottom">&copy; 2026 GDCI | Makerere University Kampala</div></div></footer>
+<script src="js/main.js"></script>
+<script>
+(function(){
+  function show(){
+    var h = (location.hash || '').replace('#','');
+    var cards = document.querySelectorAll('.mv-card');
+    if (!h) { cards.forEach(function(c){ c.style.display=''; }); return; }
+    cards.forEach(function(c){ c.style.display = (c.id === h) ? '' : 'none'; });
+  }
+  window.addEventListener('hashchange', show);
+  show();
+})();
+</script>
+</body>
+</html>
