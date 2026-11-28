@@ -121,7 +121,7 @@ def contact():
     conn.execute("INSERT INTO contacts (name,email,message) VALUES (?,?,?)", (name,email,message))
     conn.commit()
     conn.close()
-    return jsonify({"status":"ok","message":"Message sent"})
+    return jsonify({"status":"ok","message":"Thank you! Your message has been received. We will get back to you soon."})
 
 @app.route("/<name>")
 def page(name):

@@ -61,7 +61,7 @@
             e.preventDefault();
             var fd=new FormData(f);
             fetch('/api/contact',{method:'POST',body:fd}).then(r=>r.json()).then(d=>{
-              document.getElementById('contactMsg').textContent=d.message||d.error||'';
+              var m=document.getElementById('contactMsg'); m.textContent=d.message||d.error||''; m.style.color=d.status==='ok'?'#009540':'#c00'; m.style.fontWeight='600';
               if(d.status==='ok') f.reset();
             }).catch(()=>{document.getElementById('contactMsg').textContent='Submission failed';});
           });
