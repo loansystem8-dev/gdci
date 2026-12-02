@@ -30,8 +30,13 @@ def init_db():
         name TEXT,
         email TEXT NOT NULL,
         message TEXT,
+        attachment TEXT,
         created_at TEXT DEFAULT CURRENT_TIMESTAMP
     )""")
+    try:
+        conn.execute("ALTER TABLE contacts ADD COLUMN attachment TEXT")
+    except sqlite3.OperationalError:
+        pass
     conn.execute("""CREATE TABLE IF NOT EXISTS applications (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         name TEXT NOT NULL,
@@ -94,13 +99,51 @@ def admin():
     conn = get_db()
     rows = conn.execute("""SELECT a.*, o.title AS opportunity_title FROM applications a
                           LEFT JOIN opportunities o ON a.opportunity_id=o.id ORDER BY a.id DESC""").fetchall()
+    msgs = conn.execute("SELECT * FROM contacts ORDER BY id DESC").fetchall()
     conn.close()
-    html = """<!doctype html><html><head><meta charset=utf-8><title>Admin - Applications</title>
-    <style>body{font-family:Arial;padding:20px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8px}th{background:#1f71b3;color:#fff}</style></head><body>
-    <h1>Career Applications</h1><table><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Opportunity</th><th>Message</th><th>CV</th><th>Date</th></tr>
+    html = """<!doctype html><html><head><meta charset=utf-8><title>GDCI Admin</title>
+    <style>body{font-family:Arial;padding:20px;background:#f5f7fa}table{border-collapse:collapse;width:100%;background:#fff}th,td{border:1px solid #ddd;padding:8px;text-align:left;vertical-align:top;word-break:break-word}th{background:#1f71b3;color:#fff}h1{color:#1f71b3}a{color:#1f71b3}.bar{margin-bottom:18px}</style></head><body>
+    <div class="bar"><a href="/">Back to site</a> · <a href="/admin/contacts.csv">Export messages CSV</a> · <a href="/admin/applications.csv">Export applications CSV</a></div>
+    <h1>Contact messages</h1>
+    <table><tr><th>ID</th><th>Name</th><th>Email</th><th>Message</th><th>Attachment</th><th>Date</th></tr>
+    {% for m in msgs %}<tr><td>{{m['id']}}</td><td>{{m['name']}}</td><td>{{m['email']}}</td><td>{{m['message']}}</td><td>{% if m['attachment'] %}<a href="{{m['attachment']}}" target="_blank">Open</a>{% endif %}</td><td>{{m['created_at']}}</td></tr>{% endfor %}
+    </table>
+    <h1>Career Applications</h1>
+    <table><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Opportunity</th><th>Message</th><th>CV</th><th>Date</th></tr>
     {% for r in rows %}<tr><td>{{r['id']}}</td><td>{{r['name']}}</td><td>{{r['email']}}</td><td>{{r['phone']}}</td><td>{{r['opportunity_title']}}</td><td>{{r['message']}}</td><td>{% if r['cv_path'] %}<a href="/uploads/{{r['cv_path']}}">CV</a>{% endif %}</td><td>{{r['created_at']}}</td></tr>{% endfor %}
     </table></body></html>"""
-    return render_template_string(html, rows=rows)
+    return render_template_string(html, rows=rows, msgs=msgs)
+
+@app.route("/api/contacts")
+def api_contacts():
+    conn = get_db()
+    rows = conn.execute("SELECT * FROM contacts ORDER BY id DESC").fetchall()
+    conn.close()
+    return jsonify([dict(r) for r in rows])
+
+def _csv(query):
+    import csv, io as _io
+    conn = get_db()
+    cur = conn.execute(query)
+    cols = [d[0] for d in cur.description]
+    out = _io.StringIO()
+    w = csv.writer(out)
+    w.writerow(cols)
+    for row in cur.fetchall():
+        w.writerow(list(row))
+    conn.close()
+    from flask import Response
+    return Response(out.getvalue(), mimetype="text/csv",
+                    headers={"Content-Disposition": "attachment; filename=export.csv"})
+
+@app.route("/admin/contacts.csv")
+def contacts_csv():
+    return _csv("SELECT * FROM contacts ORDER BY id DESC")
+
+@app.route("/admin/applications.csv")
+def applications_csv():
+    return _csv("""SELECT a.*, o.title AS opportunity_title FROM applications a
+                   LEFT JOIN opportunities o ON a.opportunity_id=o.id ORDER BY a.id DESC""")
 
 @app.route("/uploads/<path:filename>")
 def uploads(filename):
@@ -117,8 +160,19 @@ def contact():
     message = request.form.get("message","").strip()
     if not email:
         return jsonify({"error":"email required"}), 400
+    att_path = None
+    f = request.files.get("attachment")
+    if f and f.filename:
+        if allowed(f.filename):
+            ext = f.filename.rsplit(".",1)[1].lower()
+            fname = secure_filename(f"{uuid.uuid4().hex}.{ext}")
+            os.makedirs(UPLOADS, exist_ok=True)
+            f.save(os.path.join(UPLOADS, fname))
+            att_path = "/uploads/" + fname
+        else:
+            return jsonify({"error":"Attachment must be a pdf, doc, docx, png, jpg or jpeg file."}), 400
     conn = get_db()
-    conn.execute("INSERT INTO contacts (name,email,message) VALUES (?,?,?)", (name,email,message))
+    conn.execute("INSERT INTO contacts (name,email,message,attachment) VALUES (?,?,?,?)", (name,email,message,att_path))
     conn.commit()
     conn.close()
     return jsonify({"status":"ok","message":"Thank you! Your message has been received. We will get back to you soon."})
